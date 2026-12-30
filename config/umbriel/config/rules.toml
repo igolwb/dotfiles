@@ -1,0 +1,103 @@
+# ==============================================================================
+# Layer rules
+# https://docs.noctalia.dev/umbriel/layer-rules/
+[[layer_rule]]
+match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
+blur = true
+blur_ignore_alpha = 0.1
+blur_popups = true
+
+# Panels, the dock, notifications and OSDs open over windows, so they blur the
+# live content behind them. The bar and desktop widgets sit on the wallpaper and
+# keep the cached wallpaper blur.
+[[layer_rule]]
+match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
+blur_optimized = false
+
+[[window_rule]]
+match.app_id = "^goverlay"
+default_floating = true
+default_floating_size_px = { width = 100, height = 500 }
+
+# Keep notifications visible locally but absent from screenshots and recordings.
+# https://docs.noctalia.dev/umbriel/layer-rules/#hide-a-layer-from-screenshots
+[[layer_rule]]
+match.namespace = "^noctalia-notification$"
+block_capture = true
+
+# ==============================================================================
+# Window rules
+# Rules combine in order, with later values overriding earlier ones.
+# https://docs.noctalia.dev/umbriel/window-rules/
+
+
+# Blur windows over the cached wallpaper blur. Set blur_optimized = false to
+# include overlapping windows behind them, at a GPU cost on every frame that
+# moves anything behind them.
+[[window_rule]]
+blur = true
+
+
+# [[window_rule]]
+# match.app_id = "^dev.noctalia.Noctalia$"
+# default_floating = true
+# default_floating_size_px = { width = 820, height = 700 }
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielSharePicker$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielShortcuts$"
+default_floating = true
+default_floating_size_px = { width = 940, height = 640 }
+
+[[window_rule]]
+match.title = "^(Picture-in-Picture|Picture in picture)$"
+default_floating = true
+default_maximize = false
+default_position = { x = 20, y = 20, anchor = "bottom_right" }
+default_floating_size_px = { width = 640, height = 360 }
+# Uncomment both to keep focus on your current window when Picture-in-Picture opens or requests activation.
+# default_focused = false
+# focus_on_activate = false
+
+[[window_rule]]
+match.title = "^notificationtoasts_.+_desktop"
+default_position = { x = 0, y = 0, anchor = "bottom_right" }
+default_focused = false
+default_pinned = true
+
+# Keep game menus inside their window; a focus or workspace keybind releases the pointer.
+# [[window_rule]]
+# match.app_id = "^steam_app_.*$"
+# confine_pointer = true
+
+
+# Show title bars only when the window's workspace uses the stacking layout.
+# Keep [appearance.title_bar] mode = "off" for other layouts.
+# [[window_rule]]
+# match.layout = "stacking"
+# title_bar = "on"
+
+# Keep compositor shortcuts available while a virtual machine window is focused.
+# [[window_rule]]
+# match.app_id = "^virt-manager$"
+# allow_shortcuts_inhibit = false
+
+# Keep an application drawing while it is hidden on another workspace, for programs whose other work stalls without it.
+[[window_rule]]
+match.app_id = "^obs$"
+background_render = true
+
+# Keep matching windows visible locally but absent from screenshots and recordings.
+# https://docs.noctalia.dev/umbriel/window-rules-behavior/#hide-a-window-from-screenshots
+# [[window_rule]]
+# match.app_id = "^private-app$"
+# block_capture = true
+
+# Hide enabled title bars only while a window is maximized to edges.
+[[window_rule]]
+match.is_maximized_to_edges = true
+title_bar = "off"

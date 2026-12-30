@@ -1,0 +1,58 @@
+{
+    "name": "Noctalia",
+    "author": "Noctalia",
+    "scrim": "#99000000",
+    "dark": {
+        "window": "#282828",
+        "sidebar": "#202020",
+        "surface": "#32302f",
+        "surfaceHover": "#3c3836",
+        "surfaceAlt": "#474240",
+        "border": "#57514e",
+        "text": "#fbf1c7",
+        "textMuted": "#ebdbb2",
+        "accent": "#eceeaa",
+        "accentHover": "#f2f3c4",
+        "accentSoft": "#20b8bb26",
+        "onAccent": "#262626",
+        "arch": "#bbdbdd",
+        "archSoft": "#20458588",
+        "danger": "#fda59b",
+        "dangerSoft": "#20fb4934",
+        "warning": "#f1d8a7",
+        "warningSoft": "#20d79921"
+    },
+    "light": {
+        "window": "#f3e6bc",
+        "sidebar": "#ebdbb2",
+        "surface": "#f7ecc2",
+        "surfaceHover": "#f5e8b4",
+        "surfaceAlt": "#e7d3a2",
+        "border": "#bdae93",
+        "text": "#3c3836",
+        "textMuted": "#6e6259",
+        "accent": "#838216",
+        "accentHover": "#696812",
+        "accentSoft": "#2098971a",
+        "onAccent": "#fefbf1",
+        "arch": "#336366",
+        "archSoft": "#20458588",
+        "danger": "#9c1c16",
+        "dangerSoft": "#20cc241d",
+        "warning": "#6f4f11",
+        "warningSoft": "#20d79921"
+    },
+    "hero": {
+        "stops": [
+            "#555624",
+            "#755815",
+            "#3d3d3d"
+        ],
+        "text": "#ffffff",
+        "sub": "#f9fae6",
+        "button": "#eceeaa",
+        "buttonHover": "#f2f3c4",
+        "ink": "#262626",
+        "image": "builtin:cachyos-logo"
+    }
+}

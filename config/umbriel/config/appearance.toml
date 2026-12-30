@@ -1,0 +1,59 @@
+# ==============================================================================
+# Appearance
+# Blur uses a smaller radius than the built-in default.
+# https://docs.noctalia.dev/umbriel/appearance/
+#
+
+[appearance]
+border_width = 2
+corner_radius = 10
+
+[layout]
+gap = 4
+extent_presets = [0.333, 0.5, 0.667]
+new_exits_fullscreen = [
+] # "tiled", "floating", "pinned", "all", or an array such as ["tiled", "floating"]
+client_maximize = "column" # or "edges"
+
+[layout.struts]
+left = 4
+right = 4
+top = -3
+bottom = 0
+
+
+[appearance.blur]
+enabled = true
+client_requests = false
+optimized = false
+passes = 2
+radius = 2
+
+[appearance.shadow]
+enabled = true
+softness = 8
+offset_x = 0
+offset_y = 0
+
+# Optional title bar with modifier-free dragging and floating frame resizing.
+[appearance.title_bar]
+mode = "off"
+# Use "on" to follow client decoration preferences
+# Use "negotiated" to hide bars on Wayland windows that do not negotiate decorations.
+# Use "forced" to always show bars, or "off" to hide them. Window rules can override this.
+height = 24
+font = "Maple Mono NF SemiBold 10"
+title_align = "center"             # "left", "center" (on the whole bar, clear of the buttons), or "right".
+button_position = "left"
+# buttons = ["minimize", "maximize", "close"] # From the title outward; leave one out to hide it.
+
+
+[appearance.tab_bar]
+style = "titles"                   # "indicator" draws thin slots without titles
+height = 24
+gap = -1                           # space between bar and window; -1 follows layout.gap
+font = "Maple Mono NF SemiBold 10"
+visible = true                     # false hides every bar; tabs keep working
+hide_when_single = false
+max_tabs = 6                       # show at most 6 slots; more tabs scroll
+overflow = "scroll"                # or "shrink" to fit every tab

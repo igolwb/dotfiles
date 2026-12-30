@@ -7,11 +7,11 @@ if [[ "$EUID" -eq 0 ]]; then
 fi
 
 echo "Installing dependencies..."
-# yay installs from both the official repos and the AUR
-sudo pacman -S --needed --noconfirm yay zed zen-browser-bin foot yazi lazydocker ddcutil neovim httpie vesktop rocm-smi-lib nemo nemo-fileroller docker docker-compose docker-buildx github-cli github-copilot-cli protonup-qt prismlauncher lact
+sudo pacman -S paru zed zen-browser-bin foot yazi lazydocker ddcutil httpie vesktop rocm-smi-lib luciole docker docker-compose docker-buildx github-cli github-copilot-cli protonup-qt prismlauncher lact
 
 echo "Enabling docker service..."
 sudo usermod -aG docker "$(id -un)"
+sudo systemctl enable --now docker
 
 if [[ -d "$HOME/dotfiles/.git" ]]; then
     echo "Dotfiles repository already exists. Skipping clone."

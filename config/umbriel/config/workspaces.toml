@@ -1,0 +1,38 @@
+[overview]
+zoom = 0.7
+scroll_factor_horizontal = 1.0
+scroll_factor_vertical = 1.0
+background_blur = true
+workspace_wallpaper = true
+shortcuts = true
+titles = true
+close_buttons = true
+shortcut_keys = "1234567890"
+right_button_pan = false
+
+[output.DP-1]
+workspaces = 5
+
+# run "umbriel outputs" in the terminal and put the numbers of workspaces fro the output you want
+# [output.DP-2]
+# workspaces = 2
+
+[[workspace]]
+index = 1
+layout.mode = "scrolling"
+
+[[workspace]]
+index = 2
+layout.mode = "dwindle"
+
+[[workspace]]
+index = 3
+layout.mode = "stacking"
+
+[[workspace]]
+index = 4
+layout.mode = "dwindle"
+
+[[workspace]]
+index = 5
+layout.mode = "stacking"

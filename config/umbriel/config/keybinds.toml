@@ -1,0 +1,177 @@
+# Umbriel keybinds, migrated from MangoWM.
+#
+# Install as ~/.config/umbriel/keybinds.toml, then in config.toml set
+#   [include]
+#   files = ["keybinds.toml"]
+# and delete config.toml's own [keybinds] table, which would override this one.
+#
+# "Mod" is Super in a normal session (Alt when Umbriel runs nested).
+[workspaces]
+
+[keybinds]
+# ----------------------------------------------------------------
+# Window focus
+# ----------------------------------------------------------------
+# Arrow keys
+"Mod+Left" = "window-focus-left"
+"Mod+Down" = "window-focus-down"
+"Mod+Up" = "window-focus-up"
+"Mod+Right" = "window-focus-right"
+
+"Mod+Alt+Right" = "column-focus-tab-next"
+"Mod+Alt+Left" = "column-focus-tab-previous"
+
+# hjkl
+"Mod+H" = "window-focus-left"
+"Mod+J" = "window-focus-down"
+"Mod+K" = "window-focus-up"
+"Mod+L" = "window-focus-right"
+
+# ----------------------------------------------------------------
+# Move windows (within the layout)
+# ----------------------------------------------------------------
+# Arrow keys
+"Mod+Shift+Left" = "window-swap-left"
+"Mod+Shift+Down" = "window-swap-down"
+"Mod+Shift+Up" = "window-swap-up"
+"Mod+Shift+Right" = "window-swap-right"
+
+# hjkl
+"Mod+Shift+H" = "window-swap-left"
+"Mod+Shift+J" = "window-swap-down"
+"Mod+Shift+K" = "window-swap-up"
+"Mod+Shift+L" = "window-swap-right"
+
+# ----------------------------------------------------------------
+# Move windows between monitors
+# ----------------------------------------------------------------
+"Mod+Shift+WheelUp" = { action = "window-move-to-output-right", cooldown_ms = 100 }
+"Mod+Shift+WheelDown" = { action = "window-move-to-output-left", cooldown_ms = 100 }
+
+# ----------------------------------------------------------------
+# Move windows to adjacent workspaces (focus follows)
+# ----------------------------------------------------------------
+"Mod+Ctrl+Shift+Left" = "window-move-to-workspace-previous"
+"Mod+Ctrl+Shift+Right" = "window-move-to-workspace-next"
+"Mod+Ctrl+Shift+H" = "window-move-to-workspace-previous"
+"Mod+Ctrl+Shift+L" = "window-move-to-workspace-next"
+
+"Mod+Ctrl+Shift+WheelUp" = { action = "window-move-to-workspace-next", cooldown_ms = 100 }
+"Mod+Ctrl+Shift+WheelDown" = { action = "window-move-to-workspace-previous", cooldown_ms = 100 }
+
+# ----------------------------------------------------------------
+# Switch to adjacent workspaces
+# ----------------------------------------------------------------
+"Mod+Ctrl+Left" = "workspace-previous"
+"Mod+Ctrl+Right" = "workspace-next"
+"Mod+Ctrl+H" = "workspace-previous"
+"Mod+Ctrl+L" = "workspace-next"
+
+# Scroll through workspaces
+"Mod+WheelDown" = { action = "workspace-next", cooldown_ms = 100 }
+"Mod+WheelUp" = { action = "workspace-previous", cooldown_ms = 100 }
+# Reversed compared with Mod+scroll, as in the original
+"Mod+Ctrl+WheelDown" = { action = "workspace-previous", cooldown_ms = 100 }
+"Mod+Ctrl+WheelUp" = { action = "workspace-next", cooldown_ms = 100 }
+
+# ----------------------------------------------------------------
+# Switch to / move to workspaces with number keys (per monitor)
+# ----------------------------------------------------------------
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+6" = "workspace-switch --index 6"
+"Mod+7" = "workspace-switch --index 7"
+"Mod+8" = "workspace-switch --index 8"
+"Mod+9" = "workspace-switch --index 9"
+
+"Mod+Shift+1" = "window-move-to-workspace --index 1"
+"Mod+Shift+2" = "window-move-to-workspace --index 2"
+"Mod+Shift+3" = "window-move-to-workspace --index 3"
+"Mod+Shift+4" = "window-move-to-workspace --index 4"
+"Mod+Shift+5" = "window-move-to-workspace --index 5"
+"Mod+Shift+6" = "window-move-to-workspace --index 6"
+"Mod+Shift+7" = "window-move-to-workspace --index 7"
+"Mod+Shift+8" = "window-move-to-workspace --index 8"
+"Mod+Shift+9" = "window-move-to-workspace --index 9"
+
+# ----------------------------------------------------------------
+# Window management
+# ----------------------------------------------------------------
+"Mod+Tab" = { action = "column-toggle-tabbed", repeat = false }
+"Mod+Q" = "window-close"
+"Mod+S" = "window-toggle-floating"
+"Mod+F" = "window-toggle-maximize"
+"Mod+Shift+F" = "window-toggle-fullscreen"
+"Mod+R" = "window-cycle-primary-extent"
+
+# Move / resize with the mouse: Mod+drag and Mod+right-drag are built into
+# Umbriel, so the two mousebind lines need no equivalent here.
+
+# Resize with the keyboard. Umbriel uses screen fractions, not pixels; these
+# steps are about 10 px on a 1080p screen. Primary = width, secondary = height.
+"Mod+Shift+Equal" = "window-modify-primary-extent +0.005"
+"Mod+Shift+Minus" = "window-modify-primary-extent -0.005"
+"Mod+Equal" = "window-modify-secondary-extent +0.01"
+"Mod+Minus" = "window-modify-secondary-extent -0.01"
+
+# Overview of all windows, and layout cycling (Umbriel has no grid layout)
+"Mod+O" = "overview-toggle"
+"Mod+Shift+Tab" = "workspace-set-layout toggle scrolling dwindle stacking"
+
+# ----------------------------------------------------------------
+# Launchers
+# ----------------------------------------------------------------
+"Mod+T" = "spawn foot"
+"Mod+D" = "spawn luciole"
+"Mod+E" = "spawn zeditor"
+"Mod+W" = "spawn zen-browser"
+"Ctrl+Shift+Escape" = "spawn foot -e btop"
+
+# Noctalia
+"Mod+Space" = "spawn noctalia msg panel-toggle launcher"
+"Mod+B" = "spawn noctalia msg bar-toggle"
+"Mod+X" = "spawn noctalia msg panel-toggle control-center"
+"Mod+N" = "spawn noctalia msg panel-toggle control-center notifications"
+"Mod+V" = "spawn noctalia msg panel-toggle control-center audio"
+"Mod+Alt+C" = "spawn noctalia msg panel-toggle session"
+"Mod+Z" = "spawn noctalia msg settings-toggle"
+
+"Alt+Tab" = "spawn noctalia msg window-switcher"
+
+# ----------------------------------------------------------------
+# Utilities
+# ----------------------------------------------------------------
+# Screenshot
+"Mod+P" = "spawn noctalia msg screenshot-region"
+
+# Theming and wallpaper
+"Mod+Shift+W" = "spawn noctalia msg panel-toggle launcher /wall"
+"Mod+Shift+X" = "spawn noctalia msg wallpaper-random"
+
+# Clipboard
+"Mod+C" = "spawn noctalia msg panel-toggle clipboard"
+
+# ----------------------------------------------------------------
+# Media and brightness (also work while locked)
+# ----------------------------------------------------------------
+"Mod+A" = { action = "spawn noctalia msg media toggle", allow_when_locked = true }
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+"Mod+Ctrl+Equal" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"Mod+Ctrl+Minus" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+
+
+#"Mod+I" = { action = "column-toggle-tabbed", repeat = false }
+#"Mod+Ctrl+WheelUp" = "zoom-in"
+#"Mod+Ctrl+WheelDown" = "zoom-out"
+# "Mod+Comma" = "window-consume-left"
+#"Mod+Period" = "window-consume-right"
+#"Mod+Ctrl+Comma" = "window-consume-from-left"
+#"Mod+Ctrl+Period" = "window-consume-from-right"

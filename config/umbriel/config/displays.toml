@@ -1,0 +1,12 @@
+# ==============================================================================
+
+# Outputs
+# Outputs are machine-specific. Run `umbriel outputs` to find names and modes.
+# https://docs.noctalia.dev/umbriel/outputs/
+
+[output.DP-1]
+mode = "1920x1080@100"
+position = [0, 0]
+scale = 1.0
+vrr = "fullscreen"
+# hdr = "auto"

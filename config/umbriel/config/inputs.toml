@@ -1,0 +1,46 @@
+# ==============================================================================
+# Input
+# Enable NumLock for the first physical keyboard; later devices inherit current locks.
+# https://docs.noctalia.dev/umbriel/input/
+
+[input.focus]
+follows_mouse = "sloppy"
+follows_mouse_max_scroll = 0.5
+hover_raises = true
+hover_raise_delay_ms = 0
+
+
+[input.cursor]
+theme = "Bibata-Modern-Ice"
+size = 20
+hardware_cursor = true
+follows_focus = false
+warp_on_open = false
+hide_when_typing = false
+hide_timeout_ms = 0
+hide_on_touch = true
+
+[input.keyboard]
+layout = "us"
+repeat_rate = 35
+repeat_delay = 400
+numlock_toggle = true
+track_layout = "global"
+
+# [input]
+# x11_input_allow = false # true lets any X11 app control the desktop without a prompt
+# tiled_edge_resize = false # true resizes tiled windows by dragging their edges
+#
+
+# Confine touch input to one display.
+#
+# [input.touch]
+# enabled = true
+# map_to_output = "eDP-1"
+
+# Touchpad swipes per finger count and direction: "workspaces", "overview",
+# "overview_spread", or "none". https://docs.noctalia.dev/umbriel/input/#touchpad-gestures
+#
+# [input.touchpad.gestures.four_finger]
+# up = "overview"
+# down = "overview_spread"
