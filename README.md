@@ -1,5 +1,3 @@
-bash <(curl -fsSL https://raw.githubusercontent.com/igolwb/dotfiles/main/install.sh)
-
 # My Dotfiles Setup
 
 This is my first Linux rice and after spending plenty of time tweaking it to my needs, learning how to rice and getting confused on what to use i have reached a point where i am satisfied with the result
